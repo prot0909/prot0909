@@ -969,6 +969,62 @@
       }
     });
   });
+    // ── 구글 스프레드시트에서 데이터 불러오기 ──
+  const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbxJS_Cuf5UyhsCWdZMC6HbWWBdkzi6x3Hc7ixgRFlUeQhzM0YbUwVbHF9qW32e4VuEb/exec";
+
+  fetch(SHEET_API_URL)
+    .then(res => res.json())
+    .then(data => {
+      // 1. 상태메시지 업데이트
+      if (data.status) {
+        document.querySelector('.cloud-status').textContent = data.status;
+      }
+
+      // 2. 공지사항 업데이트
+      if (data.notices && data.notices.length > 0) {
+        const noticeList = document.querySelector('.notice-list');
+        
+        // 기존 하드코딩된 공지사항 지우기
+        noticeList.innerHTML = ''; 
+
+        // 새 공지사항 그리기
+        data.notices.forEach(n => {
+          // 날짜가 이상하게 나오는 걸 막기 위해 문자열로 변환
+          const dateStr = String(n.date); 
+          
+          const article = document.createElement('article');
+          article.className = 'notice-item';
+          article.innerHTML = `
+            <div class="notice-header">
+              <div>
+                <div class="notice-date">${dateStr}</div>
+                <h3 class="notice-title">${n.title}</h3>
+              </div>
+              <span class="notice-toggle-icon">▼</span>
+            </div>
+            <div class="notice-body-wrap">
+              <p class="notice-body">${n.body}</p>
+            </div>
+          `;
+          noticeList.appendChild(article);
+
+          // 펼치기/접기 이벤트 달기
+          const wrap = article.querySelector('.notice-body-wrap');
+          article.addEventListener('click', () => {
+            const isExpanded = article.classList.contains('expanded');
+            if (isExpanded) {
+              wrap.style.maxHeight = wrap.scrollHeight + 'px';
+              requestAnimationFrame(() => { wrap.style.maxHeight = '3.5em'; });
+              article.classList.remove('expanded');
+            } else {
+              wrap.style.maxHeight = wrap.scrollHeight + 'px';
+              article.classList.add('expanded');
+            }
+          });
+        });
+      }
+    })
+    .catch(err => console.error("데이터를 불러오지 못했습니다.", err));
 </script>
 </body>
 </html>
