@@ -81,7 +81,7 @@
     .nav-links {
       list-style: none;
       display: flex;
-      gap: 26px;
+      gap: 22px;
       align-items: center;
     }
     .nav-links a, .nav-links button {
@@ -89,7 +89,7 @@
       text-decoration: none;
       font-family: inherit;
       font-weight: 500;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       background: none;
       border: none;
       cursor: pointer;
@@ -131,7 +131,6 @@
     .page.active { display: block; }
     .hero.page.active { display: flex; }
 
-    /* 요소별 순차 등장 키프레임 */
     @keyframes heroGrow {
       from { opacity: 0; transform: scale(0.92) translateY(12px); }
       to   { opacity: 1; transform: scale(1) translateY(0); }
@@ -152,11 +151,10 @@
     .hero.page.active .mini-dashboard { animation: heroGrow 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.70s backwards; }
     .hero.page.active .now-playing    { animation: heroGrow 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.77s backwards; }
 
-    /* ── 섹션(다른 탭) 순차 등장 애니메이션 ── */
+    /* ── 섹션 애니메이션 ── */
     .section.page.active .section-title {
       animation: heroGrow 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s backwards;
     }
-
     .section.page.active .about-card,
     .section.page.active .platform-card,
     .section.page.active .credit-card,
@@ -164,24 +162,19 @@
     .section.page.active .notice-item {
       animation: heroGrow 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
-
-    /* 각 카드 순서별 딜레이 */
     .section.page.active .about-card,
     .section.page.active .platform-card:nth-child(1),
     .section.page.active .credit-card:nth-child(1),
     .section.page.active .contact-item:nth-child(1),
     .section.page.active .notice-item:nth-child(1) { animation-delay: 0.20s; }
-
     .section.page.active .platform-card:nth-child(2),
     .section.page.active .credit-card:nth-child(2),
     .section.page.active .contact-item:nth-child(2),
     .section.page.active .notice-item:nth-child(2) { animation-delay: 0.30s; }
-
     .section.page.active .platform-card:nth-child(3),
     .section.page.active .credit-card:nth-child(3),
     .section.page.active .contact-item:nth-child(3),
     .section.page.active .notice-item:nth-child(3) { animation-delay: 0.40s; }
-
     .section.page.active .contact-item:nth-child(4),
     .section.page.active .notice-item:nth-child(4),
     .section.page.active .credit-card:nth-child(4) { animation-delay: 0.50s; }
@@ -212,37 +205,16 @@
       filter: blur(70px);
       opacity: 0.6;
     }
-    .blob-1 {
-      width: 380px; height: 380px;
-      background: var(--purple);
-      top: -100px; left: -80px;
-      animation: floatBlob 22s ease-in-out infinite;
-    }
-    .blob-2 {
-      width: 340px; height: 340px;
-      background: var(--sky);
-      bottom: -80px; right: -80px;
-      animation: floatBlob 26s ease-in-out -7s infinite;
-    }
-    .blob-3 {
-      width: 280px; height: 280px;
-      background: var(--orange);
-      top: 45%; right: 12%;
-      animation: floatBlob 24s ease-in-out -14s infinite;
-    }
-    .blob-4 {
-      width: 240px; height: 240px;
-      background: var(--purple);
-      bottom: 15%; left: 8%;
-      animation: floatBlob 28s ease-in-out -3s infinite;
-    }
+    .blob-1 { width: 380px; height: 380px; background: var(--purple); top: -100px; left: -80px; animation: floatBlob 22s ease-in-out infinite; }
+    .blob-2 { width: 340px; height: 340px; background: var(--sky); bottom: -80px; right: -80px; animation: floatBlob 26s ease-in-out -7s infinite; }
+    .blob-3 { width: 280px; height: 280px; background: var(--orange); top: 45%; right: 12%; animation: floatBlob 24s ease-in-out -14s infinite; }
+    .blob-4 { width: 240px; height: 240px; background: var(--purple); bottom: 15%; left: 8%; animation: floatBlob 28s ease-in-out -3s infinite; }
     @keyframes floatBlob {
       0%, 100% { transform: translate(0, 0) scale(1); }
       33%      { transform: translate(60px, -40px) scale(1.12); }
       66%      { transform: translate(-40px, 40px) scale(0.92); }
     }
 
-    /* 히어로 자식들 z-index 위로 */
     .hero > .cloud-status,
     .hero > .hero-profile,
     .hero > .hero-name,
@@ -295,33 +267,15 @@
       background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .hero-handle {
-      font-size: 0.95rem;
-      color: var(--text-light);
-      margin-bottom: 14px;
-    }
-    .hero-intro {
-      font-size: 1rem;
-      color: var(--text);
-      margin-bottom: 22px;
-      max-width: 520px;
-      padding: 0 20px;
-    }
+    .hero-handle { font-size: 0.95rem; color: var(--text-light); margin-bottom: 14px; }
+    .hero-intro { font-size: 1rem; color: var(--text); margin-bottom: 22px; max-width: 520px; padding: 0 20px; }
 
     /* SNS 버튼 */
-    .sns-buttons {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
+    .sns-buttons { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
     .sns-btn {
-      width: 50px;
-      height: 50px;
+      width: 50px; height: 50px;
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       color: #fff;
       text-decoration: none;
       transition: transform 0.3s, box-shadow 0.3s;
@@ -333,36 +287,14 @@
     .sns-instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
     .sns-twitter   { background: #000; }
 
-    /* 시계 + 환영 문구 */
-    .clock-welcome {
-      margin-top: 28px;
-      text-align: center;
-    }
-    .greeting {
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--text);
-      margin-bottom: 3px;
-    }
-    .clock-info {
-      font-size: 0.8rem;
-      color: var(--text-light);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
+    /* 시계 + 환영 */
+    .clock-welcome { margin-top: 28px; text-align: center; }
+    .greeting { font-size: 1rem; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+    .clock-info { font-size: 0.8rem; color: var(--text-light); display: flex; align-items: center; justify-content: center; gap: 6px; }
     .clock-info .dot { opacity: 0.5; }
 
     /* 미니 대시보드 */
-    .mini-dashboard {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 24px;
-      padding: 0 16px;
-    }
+    .mini-dashboard { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 24px; padding: 0 16px; }
     .mini-card {
       display: flex;
       align-items: center;
@@ -376,16 +308,12 @@
       text-decoration: none;
       color: var(--text);
       box-shadow: 0 4px 14px rgba(181, 156, 220, 0.15);
-      transition: transform 0.25s, box-shadow 0.25s;
       min-width: 130px;
     }
-    .mini-card:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(181, 156, 220, 0.28); }
     .mini-icon {
       width: 30px; height: 30px;
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       color: #fff;
       font-size: 0.8rem;
       flex-shrink: 0;
@@ -414,11 +342,7 @@
       color: var(--text-light);
       box-shadow: 0 4px 14px rgba(181, 156, 220, 0.15);
     }
-    .np-icon {
-      font-size: 0.95rem;
-      display: inline-block;
-      animation: pulse 2s ease-in-out infinite;
-    }
+    .np-icon { font-size: 0.95rem; display: inline-block; animation: pulse 2s ease-in-out infinite; }
     @keyframes pulse {
       0%, 100% { transform: scale(1); }
       50%      { transform: scale(1.18); }
@@ -485,9 +409,7 @@
     .platform-icon {
       width: 60px; height: 60px;
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       margin: 0 auto 16px;
       color: #fff;
     }
@@ -497,6 +419,11 @@
     .platform-twitter   .platform-icon { background: #000; }
     .platform-name { font-weight: 700; font-size: 1.1rem; margin-bottom: 6px; }
     .platform-desc { color: var(--text-light); font-size: 0.92rem; }
+
+    /* 커뮤니티 아이콘 색상 */
+    .community-youtube .platform-icon { background: #ff3d3d; }
+    .community-naver   .platform-icon { background: #03C75A; }
+    .community-discord .platform-icon { background: #5865F2; }
 
     /* 크레딧 */
     .credits-grid {
@@ -518,9 +445,7 @@
       border-radius: 50%;
       background: linear-gradient(135deg, var(--purple), var(--sky));
       margin: 0 auto 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       color: #fff;
       font-weight: 700;
       font-size: 1.4rem;
@@ -544,9 +469,7 @@
       padding: 22px 24px;
       border-left: 5px solid var(--purple);
       box-shadow: 0 6px 20px rgba(181, 156, 220, 0.12);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between;
       gap: 12px;
       transition: transform 0.25s;
     }
@@ -573,13 +496,7 @@
     .copy-btn.copied { background: var(--sky-deep); color: #fff; }
 
     /* 공지사항 */
-    .notice-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      max-width: 800px;
-      margin: 0 auto;
-    }
+    .notice-list { display: flex; flex-direction: column; gap: 16px; max-width: 800px; margin: 0 auto; }
     .notice-item {
       background: #fff;
       border-radius: 16px;
@@ -591,22 +508,9 @@
     .notice-item:hover { transform: translateY(-3px); }
     .notice-item:nth-child(2) { border-left-color: var(--sky); }
     .notice-item:nth-child(3) { border-left-color: var(--orange); }
-    .notice-date {
-      font-size: 0.82rem;
-      color: var(--text-light);
-      margin-bottom: 6px;
-    }
-    .notice-title {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-    .notice-body {
-      color: var(--text-light);
-      font-size: 0.95rem;
-      line-height: 1.8;
-    }
+    .notice-date { font-size: 0.82rem; color: var(--text-light); margin-bottom: 6px; }
+    .notice-title { font-size: 1.08rem; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .notice-body { color: var(--text-light); font-size: 0.95rem; line-height: 1.8; }
 
     /* 푸터 */
     footer {
@@ -623,9 +527,7 @@
       .hamburger { display: block; }
       .nav-links {
         position: absolute;
-        top: 72px;
-        left: 0;
-        right: 0;
+        top: 72px; left: 0; right: 0;
         z-index: 200;
         background: rgba(253, 251, 255, 0.98);
         backdrop-filter: blur(14px);
@@ -637,10 +539,7 @@
         overflow: hidden;
         transition: max-height 0.35s ease, padding 0.35s ease;
       }
-      .nav-links.open {
-        max-height: 500px;
-        padding: 16px 20px 20px;
-      }
+      .nav-links.open { max-height: 600px; padding: 16px 20px 20px; }
       .nav-links li { width: 100%; text-align: center; }
       .nav-links a, .nav-links button { display: block; width: 100%; padding: 10px; }
 
@@ -672,6 +571,7 @@
     <li><button data-page="about">자기소개</button></li>
     <li><a href="https://example-blog.com" target="_blank" rel="noopener">프로트의 일기장</a></li>
     <li><button data-page="platforms">플랫폼 현황</button></li>
+    <li><button data-page="community">커뮤니티</button></li>
     <li><button data-page="credits">크레딧</button></li>
     <li><button data-page="contact">연락</button></li>
     <li><button data-page="notice">공지사항</button></li>
@@ -681,7 +581,6 @@
 
 <!-- ══════ 홈 (히어로) ══════ -->
 <header class="hero page active" id="home">
-  <!-- 배경 블롭 -->
   <div class="bg-blobs" aria-hidden="true">
     <div class="blob blob-1"></div>
     <div class="blob blob-2"></div>
@@ -711,7 +610,6 @@
     </a>
   </div>
 
-  <!-- 시간대별 환영 + 시계 -->
   <div class="clock-welcome">
     <div class="greeting" id="greeting">좋은 하루예요 ✨</div>
     <div class="clock-info">
@@ -721,9 +619,8 @@
     </div>
   </div>
 
-  <!-- 미니 대시보드 -->
   <div class="mini-dashboard">
-    <a class="mini-card">
+    <div class="mini-card">
       <div class="mini-icon mini-yt">
         <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
       </div>
@@ -731,8 +628,8 @@
         <div class="mini-name">YouTube</div>
         <div class="mini-stat">구독자 ㅁㄹ</div>
       </div>
-    </a>
-    <a class="mini-card">
+    </div>
+    <div class="mini-card">
       <div class="mini-icon mini-ig">
         <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1zM12 0C8.7 0 8.3 0 7 .1 5.7.2 4.8.4 4 .7c-.8.3-1.5.8-2.2 1.4C1.1 2.8.6 3.5.3 4.4.1 5.2-.1 6.1 0 7.4 0 8.7 0 9.1 0 12s0 3.3.1 4.6c.1 1.3.3 2.2.6 3 .3.8.8 1.5 1.4 2.2.6.6 1.3 1.1 2.2 1.4.8.3 1.7.5 3 .6C8.7 24 9.1 24 12 24s3.3 0 4.6-.1c1.3-.1 2.2-.3 3-.6.8-.3 1.5-.8 2.2-1.4.6-.6 1.1-1.3 1.4-2.2.3-.8.5-1.7.6-3 .1-1.3.1-1.7.1-4.6s0-3.3-.1-4.6c-.1-1.3-.3-2.2-.6-3-.3-.8-.8-1.5-1.4-2.2-.6-.6-1.3-1.1-2.2-1.4-.8-.3-1.7-.5-3-.6C15.3 0 14.9 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.9-10.5a1.4 1.4 0 1 1-2.9 0 1.4 1.4 0 0 1 2.9 0z"/></svg>
       </div>
@@ -740,8 +637,8 @@
         <div class="mini-name">Instagram</div>
         <div class="mini-stat">팔로워 ㅁㄹ</div>
       </div>
-    </a>
-    <a class="mini-card">
+    </div>
+    <div class="mini-card">
       <div class="mini-icon mini-tw">
         <svg viewBox="0 0 24 24"><path d="M18.9 1.2h3.7l-8 9.2 9.5 12.4h-7.4l-5.8-7.6-6.7 7.6H.5l8.6-9.8L0 1.2h7.6l5.3 7 6-7zm-1.3 19.4h2L6.5 3.3H4.3l13.3 17.3z"/></svg>
       </div>
@@ -749,10 +646,9 @@
         <div class="mini-name">Twitter / X</div>
         <div class="mini-stat">팔로워 ㅁㄹ</div>
       </div>
-    </a>
+    </div>
   </div>
 
-  <!-- 지금 듣는 중 -->
   <div class="now-playing">
     <span class="np-icon">🎧</span>
     <span class="np-label">지금 듣는 중</span>
@@ -793,6 +689,34 @@
       </div>
       <div class="platform-name">Twitter / X</div>
       <div class="platform-desc">우리 잡담해봐요!</div>
+    </a>
+  </div>
+</section>
+
+<!-- ══════ 커뮤니티 ══════ -->
+<section class="section page" id="community">
+  <h2 class="section-title">커뮤니티</h2>
+  <div class="platform-grid">
+    <a href="https://youtube.com/@yourchannel/community" target="_blank" rel="noopener" class="platform-card community-youtube">
+      <div class="platform-icon">
+        <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+      </div>
+      <div class="platform-name">YouTube 커뮤니티</div>
+      <div class="platform-desc">영상 외 소식도 확인해요!</div>
+    </a>
+    <a href="https://cafe.naver.com/yourcafe" target="_blank" rel="noopener" class="platform-card community-naver">
+      <div class="platform-icon">
+        <svg viewBox="0 0 24 24"><path d="M16.273 12.845L7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z"/></svg>
+      </div>
+      <div class="platform-name">네이버 카페</div>
+      <div class="platform-desc">카페에서 만나요!</div>
+    </a>
+    <a href="https://discord.gg/yourinvite" target="_blank" rel="noopener" class="platform-card community-discord">
+      <div class="platform-icon">
+        <svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+      </div>
+      <div class="platform-name">디스코드 서버</div>
+      <div class="platform-desc">실시간으로 소통해요!</div>
     </a>
   </div>
 </section>
@@ -879,7 +803,6 @@
 <footer>© 2025 프로트 (@prot0909)</footer>
 
 <script>
-  // ── 탭(페이지) 전환 ──
   const pages   = document.querySelectorAll('.page');
   const navBtns = document.querySelectorAll('[data-page]');
   const navLinks = document.getElementById('navLinks');
@@ -908,7 +831,6 @@
   const exists  = document.getElementById(initial)?.classList.contains('page');
   showPage(exists ? initial : 'home');
 
-  // ── 햄버거 메뉴 ──
   hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
 
   document.addEventListener('click', (e) => {
@@ -917,7 +839,6 @@
     }
   });
 
-  // ── 시간대별 환영 + 시계 ──
   function updateClock() {
     const now = new Date();
     const h = now.getHours();
@@ -941,7 +862,6 @@
   updateClock();
   setInterval(updateClock, 1000);
 
-  // ── 연락처 복사 버튼 ──
   document.querySelectorAll('.copy-btn').forEach(btn => {
     btn.addEventListener('click', async () => {
       const text = btn.closest('.contact-item').querySelector('.contact-value').textContent.trim();
