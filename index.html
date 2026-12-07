@@ -799,16 +799,6 @@
       <h3 class="notice-title">사이트 오픈!</h3>
       <p class="notice-body">새로운 사이트를 열었어요. 많은 관심 부탁드려요 ☁️</p>
     </article>
-    <article class="notice-item">
-      <div class="notice-date">2026.12.01</div>
-      <h3 class="notice-title">공지사항 제목을 적어주세요</h3>
-      <p class="notice-body">공지사항 내용을 적어주세요.</p>
-    </article>
-    <article class="notice-item">
-      <div class="notice-date">2026.11.20</div>
-      <h3 class="notice-title">공지사항 제목을 적어주세요</h3>
-      <p class="notice-body">공지사항 내용을 적어주세요.</p>
-    </article>
   </div>
 </section>
 
@@ -862,9 +852,9 @@
     const d = now.getDate();
 
     let greeting;
-    if (h >= 5 && h < 11) greeting = '좋은 아침이에요 ☀️';
-    else if (h >= 11 && h < 17) greeting = '좋은 오후예요 🌤️';
-    else if (h >= 17 && h < 22) greeting = '좋은 저녁이에요 🌆';
+    if (h >= 5 && h < 11) greeting = '좋은 아침이에요 ☀️ 사이트에 방문하신걸 환영해요';
+    else if (h >= 11 && h < 17) greeting = '좋은 오후예요 🌤️ 사이트에 방문하신걸 환영해요';
+    else if (h >= 17 && h < 22) greeting = '좋은 저녁이에요 🌆 사이트에 방문하신걸 환영해요';
     else greeting = '편안한 밤이에요 🌙';
 
     document.getElementById('greeting').textContent = greeting;
