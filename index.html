@@ -81,7 +81,7 @@
     .nav-links {
       list-style: none;
       display: flex;
-      gap: 22px;
+      gap: 20px;
       align-items: center;
     }
     .nav-links a, .nav-links button {
@@ -377,15 +377,7 @@
     .platform-twitter   .platform-icon { background: #000; }
     
     .platform-name { font-weight: 700; font-size: 1.1rem; margin-bottom: 4px; }
-    
-    /* 👈 새로 추가된 플랫폼 수치 스타일 */
-    .platform-stat { 
-      font-size: 0.95rem; 
-      font-weight: 700; 
-      color: var(--purple-deep); 
-      margin-bottom: 8px; 
-    }
-    
+    .platform-stat { font-size: 0.95rem; font-weight: 700; color: var(--purple-deep); margin-bottom: 8px; }
     .platform-desc { color: var(--text-light); font-size: 0.92rem; }
 
     .community-youtube .platform-icon { background: #ff3d3d; }
@@ -471,7 +463,7 @@
     .copy-btn:hover { background: var(--purple-deep); color: #fff; }
     .copy-btn.copied { background: var(--sky-deep); color: #fff; }
 
-    /* ══════ 공지사항 (펼치기/접기) ══════ */
+    /* ══════ 공지사항 & 일정표 (펼치기/접기) ══════ */
     .notice-list { display: flex; flex-direction: column; gap: 16px; max-width: 800px; margin: 0 auto; }
     .notice-item {
       background: #fff;
@@ -611,6 +603,7 @@
     <li><button data-page="credits">크레딧</button></li>
     <li><button data-page="contact">연락</button></li>
     <li><button data-page="notice">공지사항</button></li>
+    <li><button data-page="schedule">일정표</button></li>
   </ul>
   <button class="hamburger" id="hamburger" aria-label="메뉴 열기">☰</button>
 </nav>
@@ -790,7 +783,15 @@
 <!-- ══════ 공지사항 (클릭하면 펼쳐짐) ══════ -->
 <section class="section page" id="notice">
   <h2 class="section-title">공지사항</h2>
-  <div class="notice-list">
+  <div class="notice-list" id="notice-list">
+    <!-- 구글 시트 데이터가 여기에 들어갑니다 -->
+  </div>
+</section>
+
+<!-- ══════ 일정표 (클릭하면 펼쳐짐) ══════ -->
+<section class="section page" id="schedule">
+  <h2 class="section-title">일정표</h2>
+  <div class="notice-list" id="schedule-list">
     <!-- 구글 시트 데이터가 여기에 들어갑니다 -->
   </div>
 </section>
@@ -875,8 +876,30 @@
     });
   });
 
+  // 펼치기/접기 공통 함수
+  function bindAccordion(item) {
+    const wrap = item.querySelector('.notice-body-wrap');
+    item.addEventListener('click', () => {
+      const isExpanded = item.classList.contains('expanded');
+      if (isExpanded) {
+        wrap.style.maxHeight = wrap.scrollHeight + 'px';
+        requestAnimationFrame(() => { wrap.style.maxHeight = '3.5em'; });
+        item.classList.remove('expanded');
+      } else {
+        wrap.style.maxHeight = wrap.scrollHeight + 'px';
+        item.classList.add('expanded');
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (item.classList.contains('expanded')) {
+        wrap.style.maxHeight = wrap.scrollHeight + 'px';
+      }
+    });
+  }
+
   // ── 구글 스프레드시트에서 데이터 불러오기 ──
-  const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbxJS_Cuf5UyhsCWdZMC6HbWWBdkzi6x3Hc7ixgRFlUeQhzM0YbUwVbHF9qW32e4VuEb/exec";
+  const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbziTleYkBA0dj1wzHNoa2OsSmDz7og6NCfedbjDYcTmvzpeEWCxJZZ-dKGV-2ozQAgJ/exec";
 
   fetch(SHEET_API_URL)
     .then(res => res.json())
@@ -888,16 +911,11 @@
 
       // 2. 공지사항 업데이트
       if (data.notices && data.notices.length > 0) {
-        const noticeList = document.querySelector('.notice-list');
-        
-        // 기존 하드코딩된 공지사항 지우기
+        const noticeList = document.querySelector('#notice-list');
         noticeList.innerHTML = ''; 
 
-        // 새 공지사항 그리기
         data.notices.forEach(n => {
-          // 날짜가 이상하게 나오는 걸 막기 위해 문자열로 변환
           const dateStr = String(n.date); 
-          
           const article = document.createElement('article');
           article.className = 'notice-item';
           article.innerHTML = `
@@ -913,20 +931,36 @@
             </div>
           `;
           noticeList.appendChild(article);
+          bindAccordion(article);
+        });
+      }
 
-          // 펼치기/접기 이벤트 달기
-          const wrap = article.querySelector('.notice-body-wrap');
-          article.addEventListener('click', () => {
-            const isExpanded = article.classList.contains('expanded');
-            if (isExpanded) {
-              wrap.style.maxHeight = wrap.scrollHeight + 'px';
-              requestAnimationFrame(() => { wrap.style.maxHeight = '3.5em'; });
-              article.classList.remove('expanded');
-            } else {
-              wrap.style.maxHeight = wrap.scrollHeight + 'px';
-              article.classList.add('expanded');
-            }
-          });
+      // 3. 일정표 업데이트
+      if (data.schedules && data.schedules.length > 0) {
+        const scheduleList = document.querySelector('#schedule-list');
+        scheduleList.innerHTML = ''; 
+
+        data.schedules.forEach(s => {
+          // 날짜 + 요일 + 시간 합치기 (A2, A3, A4)
+          // 값이 없을 경우를 대비해 빈 문자열로 처리 후 trim
+          const dateStr = `${s.date || ''} ${s.day || ''} ${s.time || ''}`.trim(); 
+          
+          const article = document.createElement('article');
+          article.className = 'notice-item';
+          article.innerHTML = `
+            <div class="notice-header">
+              <div>
+                <div class="notice-date">${dateStr}</div>
+                <h3 class="notice-title">${s.title}</h3>
+              </div>
+              <span class="notice-toggle-icon">▼</span>
+            </div>
+            <div class="notice-body-wrap">
+              <p class="notice-body">${s.title}</p>
+            </div>
+          `;
+          scheduleList.appendChild(article);
+          bindAccordion(article);
         });
       }
     })
