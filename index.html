@@ -96,7 +96,7 @@
       position: relative;
       padding: 6px 0;
       transition: color 0.25s;
-      line-height: 1; /* 👈 이 줄을 추가하세요! */
+      line-height: 1;
     }
     .nav-links a::after, .nav-links button::after {
       content: '';
@@ -149,7 +149,6 @@
     .hero.page.active .hero-intro     { animation: heroGrow 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.49s backwards; }
     .hero.page.active .sns-buttons    { animation: heroGrow 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.56s backwards; }
     .hero.page.active .clock-welcome  { animation: heroGrow 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.63s backwards; }
-    .hero.page.active .mini-dashboard { animation: heroGrow 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.70s backwards; }
     .hero.page.active .now-playing    { animation: heroGrow 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.77s backwards; }
 
     /* ── 섹션 애니메이션 ── */
@@ -222,7 +221,6 @@
     .hero > .hero-intro,
     .hero > .sns-buttons,
     .hero > .clock-welcome,
-    .hero > .mini-dashboard,
     .hero > .now-playing { position: relative; z-index: 1; }
 
     .cloud-status {
@@ -288,38 +286,6 @@
     .greeting { font-size: 1rem; font-weight: 500; color: var(--text); margin-bottom: 3px; }
     .clock-info { font-size: 0.8rem; color: var(--text-light); display: flex; align-items: center; justify-content: center; gap: 6px; }
     .clock-info .dot { opacity: 0.5; }
-
-    .mini-dashboard { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 24px; padding: 0 16px; }
-    .mini-card {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      border-radius: 14px;
-      padding: 8px 14px;
-      text-decoration: none;
-      color: var(--text);
-      box-shadow: 0 4px 14px rgba(181, 156, 220, 0.15);
-      min-width: 130px;
-    }
-    .mini-icon {
-      width: 30px; height: 30px;
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      color: #fff;
-      font-size: 0.8rem;
-      flex-shrink: 0;
-    }
-    .mini-icon svg { width: 16px; height: 16px; fill: currentColor; }
-    .mini-yt { background: #ff3d3d; }
-    .mini-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
-    .mini-tw { background: #000; }
-    .mini-info { text-align: left; }
-    .mini-name { font-size: 0.72rem; color: var(--text-light); font-weight: 500; line-height: 1.2; }
-    .mini-stat { font-size: 0.85rem; font-weight: 700; color: var(--text); line-height: 1.2; }
 
     .now-playing {
       display: inline-flex;
@@ -409,7 +375,17 @@
     .platform-youtube   .platform-icon { background: #ff3d3d; }
     .platform-instagram .platform-icon { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
     .platform-twitter   .platform-icon { background: #000; }
-    .platform-name { font-weight: 700; font-size: 1.1rem; margin-bottom: 6px; }
+    
+    .platform-name { font-weight: 700; font-size: 1.1rem; margin-bottom: 4px; }
+    
+    /* 👈 새로 추가된 플랫폼 수치 스타일 */
+    .platform-stat { 
+      font-size: 0.95rem; 
+      font-weight: 700; 
+      color: var(--purple-deep); 
+      margin-bottom: 8px; 
+    }
+    
     .platform-desc { color: var(--text-light); font-size: 0.92rem; }
 
     .community-youtube .platform-icon { background: #ff3d3d; }
@@ -565,7 +541,13 @@
       opacity: 0;
     }
 
-    .notice-body { color: var(--text-light); font-size: 0.95rem; line-height: 1.8; white-space: pre-wrap; /* 👈 이 줄을 추가하세요! */ word-break: break-all; /* 👈 이 줄을 추가하세요! */ }
+    .notice-body { 
+      color: var(--text-light); 
+      font-size: 0.95rem; 
+      line-height: 1.8; 
+      white-space: pre-wrap; 
+      word-break: break-all; 
+    }
 
     footer {
       text-align: center;
@@ -673,36 +655,6 @@
     </div>
   </div>
 
-  <div class="mini-dashboard">
-    <div class="mini-card">
-      <div class="mini-icon mini-yt">
-        <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
-      </div>
-      <div class="mini-info">
-        <div class="mini-name">YouTube</div>
-        <div class="mini-stat">구독자 ㅁㄹ</div>
-      </div>
-    </div>
-    <div class="mini-card">
-      <div class="mini-icon mini-ig">
-        <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1zM12 0C8.7 0 8.3 0 7 .1 5.7.2 4.8.4 4 .7c-.8.3-1.5.8-2.2 1.4C1.1 2.8.6 3.5.3 4.4.1 5.2-.1 6.1 0 7.4 0 8.7 0 9.1 0 12s0 3.3.1 4.6c.1 1.3.3 2.2.6 3 .3.8.8 1.5 1.4 2.2.6.6 1.3 1.1 2.2 1.4.8.3 1.7.5 3 .6C8.7 24 9.1 24 12 24s3.3 0 4.6-.1c1.3-.1 2.2-.3 3-.6.8-.3 1.5-.8 2.2-1.4.6-.6 1.1-1.3 1.4-2.2.3-.8.5-1.7.6-3 .1-1.3.1-1.7.1-4.6s0-3.3-.1-4.6c-.1-1.3-.3-2.2-.6-3-.3-.8-.8-1.5-1.4-2.2-.6-.6-1.3-1.1-2.2-1.4-.8-.3-1.7-.5-3-.6C15.3 0 14.9 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.9-10.5a1.4 1.4 0 1 1-2.9 0 1.4 1.4 0 0 1 2.9 0z"/></svg>
-      </div>
-      <div class="mini-info">
-        <div class="mini-name">Instagram</div>
-        <div class="mini-stat">팔로워 ㅁㄹ</div>
-      </div>
-    </div>
-    <div class="mini-card">
-      <div class="mini-icon mini-tw">
-        <svg viewBox="0 0 24 24"><path d="M18.9 1.2h3.7l-8 9.2 9.5 12.4h-7.4l-5.8-7.6-6.7 7.6H.5l8.6-9.8L0 1.2h7.6l5.3 7 6-7zm-1.3 19.4h2L6.5 3.3H4.3l13.3 17.3z"/></svg>
-      </div>
-      <div class="mini-info">
-        <div class="mini-name">Twitter / X</div>
-        <div class="mini-stat">팔로워 ㅁㄹ</div>
-      </div>
-    </div>
-  </div>
-
   <div class="now-playing">
     <span class="np-icon">🎧</span>
     <span class="np-label">지금 듣는 중</span>
@@ -728,6 +680,7 @@
         <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
       </div>
       <div class="platform-name">YouTube</div>
+      <div class="platform-stat">구독자 ㅁㄹ</div>
       <div class="platform-desc">영상으로 만나요!</div>
     </a>
     <a href="https://instagram.com/0909prot" target="_blank" rel="noopener" class="platform-card platform-instagram">
@@ -735,6 +688,7 @@
         <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1zM12 0C8.7 0 8.3 0 7 .1 5.7.2 4.8.4 4 .7c-.8.3-1.5.8-2.2 1.4C1.1 2.8.6 3.5.3 4.4.1 5.2-.1 6.1 0 7.4 0 8.7 0 9.1 0 12s0 3.3.1 4.6c.1 1.3.3 2.2.6 3 .3.8.8 1.5 1.4 2.2.6.6 1.3 1.1 2.2 1.4.8.3 1.7.5 3 .6C8.7 24 9.1 24 12 24s3.3 0 4.6-.1c1.3-.1 2.2-.3 3-.6.8-.3 1.5-.8 2.2-1.4.6-.6 1.1-1.3 1.4-2.2.3-.8.5-1.7.6-3 .1-1.3.1-1.7.1-4.6s0-3.3-.1-4.6c-.1-1.3-.3-2.2-.6-3-.3-.8-.8-1.5-1.4-2.2-.6-.6-1.3-1.1-2.2-1.4-.8-.3-1.7-.5-3-.6C15.3 0 14.9 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.9-10.5a1.4 1.4 0 1 1-2.9 0 1.4 1.4 0 0 1 2.9 0z"/></svg>
       </div>
       <div class="platform-name">Instagram</div>
+      <div class="platform-stat">팔로워 ㅁㄹ</div>
       <div class="platform-desc">유튜브 쇼츠를 여기에도 올려요!</div>
     </a>
     <a href="https://x.com/prot0909" target="_blank" rel="noopener" class="platform-card platform-twitter">
@@ -742,6 +696,7 @@
         <svg viewBox="0 0 24 24"><path d="M18.9 1.2h3.7l-8 9.2 9.5 12.4h-7.4l-5.8-7.6-6.7 7.6H.5l8.6-9.8L0 1.2h7.6l5.3 7 6-7zm-1.3 19.4h2L6.5 3.3H4.3l13.3 17.3z"/></svg>
       </div>
       <div class="platform-name">Twitter / X</div>
+      <div class="platform-stat">팔로워 ㅁㄹ</div>
       <div class="platform-desc">우리 잡담해봐요!</div>
     </a>
   </div>
@@ -836,27 +791,7 @@
 <section class="section page" id="notice">
   <h2 class="section-title">공지사항</h2>
   <div class="notice-list">
-
-    <article class="notice-item">
-      <div class="notice-header">
-        <div>
-          <div class="notice-date">2026.12.06</div>
-          <h3 class="notice-title">사이트 오픈!</h3>
-        </div>
-        <span class="notice-toggle-icon">▼</span>
-      </div>
-      <div class="notice-body-wrap">
-        <p class="notice-body">
-          새로운 사이트를 열었어요. 많은 관심 부탁드려요 ☁️
-          공지사항 내용이 길어지면 접혀 있을 때는 일부분만 보이고,
-          클릭하면 전체 내용이 부드럽게 펼쳐집니다. 다시 클릭하면 접혀요.
-          여기에 앞으로 안내할 내용을 길게 적어두시면 됩니다.
-          이 문장은 펼침 애니메이션이 잘 보이도록 길게 적어둔 예시예요.
-          실제 내용으로 바꿔주세요!
-        </p>
-      </div>
-    </article>
-
+    <!-- 구글 시트 데이터가 여기에 들어갑니다 -->
   </div>
 </section>
 
@@ -940,36 +875,7 @@
     });
   });
 
-  // ── 공지사항 펼치기/접기 (부드러운 높이 애니메이션) ──
-  document.querySelectorAll('.notice-item').forEach(item => {
-    const wrap = item.querySelector('.notice-body-wrap');
-    const collapsedHeight = '3.5em';
-
-    item.addEventListener('click', () => {
-      const isExpanded = item.classList.contains('expanded');
-
-      if (isExpanded) {
-        // 접기: 현재 콘텐츠 높이 → 접힌 높이
-        wrap.style.maxHeight = wrap.scrollHeight + 'px';
-        requestAnimationFrame(() => {
-          wrap.style.maxHeight = collapsedHeight;
-        });
-        item.classList.remove('expanded');
-      } else {
-        // 펼치기: 접힌 높이 → 실제 콘텐츠 높이
-        wrap.style.maxHeight = wrap.scrollHeight + 'px';
-        item.classList.add('expanded');
-      }
-    });
-
-    // 창 크기 바뀌면 펼친 상태 높이 재계산
-    window.addEventListener('resize', () => {
-      if (item.classList.contains('expanded')) {
-        wrap.style.maxHeight = wrap.scrollHeight + 'px';
-      }
-    });
-  });
-    // ── 구글 스프레드시트에서 데이터 불러오기 ──
+  // ── 구글 스프레드시트에서 데이터 불러오기 ──
   const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbxJS_Cuf5UyhsCWdZMC6HbWWBdkzi6x3Hc7ixgRFlUeQhzM0YbUwVbHF9qW32e4VuEb/exec";
 
   fetch(SHEET_API_URL)
